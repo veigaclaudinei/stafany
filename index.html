@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <link rel="stylesheet" href="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  titulo    </title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1e90ff;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+       
+        .container {
+            text-align: center;
+            padding: 30px;
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+       
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+       
+        .name {
+            font-size: 1.8em;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+       
+        h1 {
+            font-size: 2em;
+            margin: 15px 0 25px;
+            color: #ffeb3b;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+       
+        .description {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #e0f7fa;
+        }
+       
+        .skills-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #a5d6a7;
+        }
+       
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+       
+        .skill {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+       
+        .skill:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+       
+        .content-area {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            min-height: 100px;
+            display: none;
+        }
+       
+        .content-area h3 {
+            color: #ffeb3b;
+            margin-top: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+       
+        .active {
+            display: block;
+        }
+       
+        .close-btn {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="estudar.jpeg" alt="Foto de perfil" class="profile-img">
+        <h1>titulo do problema</h1>
+        <div class="skills-container">
+            <span class="skill" onclick="showContent('problemas')">Problemas</span>
+            <span class="skill" onclick="showContent('consequencias')">Consequências</span>
+            <span class="skill" onclick="showContent('conclusoes')">Conclusões</span>
+        </div>
+       
+        <div id="problemas-content" class="content-area">
+            <h3>Sobre Resolução de Problemas</h3>
+            <p>  </p>
+            <button class="close-btn" onclick="hideContent('problemas')">Fechar</button>
+        </div>
+       
+        <div id="consequencias-content" class="content-area">
+            <h3>Sobre Consequências</h3>
+            <p></p>
+            <button class="close-btn" onclick="hideContent('consequencias')">Fechar</button>
+        </div>
+       
+        <div id="conclusoes-content" class="content-area">
+            <h3>Sobre Conclusões</h3>
+            <p></p>
+            <button class="close-btn" onclick="hideContent('conclusoes')">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        function showContent(tipo) {
+            document.querySelectorAll('.content-area').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tipo + '-content').classList.add('active');
+        }
+       
+        function hideContent(tipo) {
+            document.getElementById(tipo + '-content').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e90ff;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+       
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+        }
+       
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px;
+            border: 3px solid white;
+        }
+       
+        .name {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+       
+        h1 {
+            font-size: 1.8em;
+            margin: 10px 0 20px;
+        }
+       
+        .description {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+       
+        .skills-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+       
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+       
+        .skill {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }h1 {
+    color: #ff5722; /* Laranja - substitua pelo código da cor que desejar */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* Opcional: sombra para melhor contraste */
+}
+p {
+    color: #2229ff; /* Laranja - substitua pelo código da cor que desejar */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* Opcional: sombra para melhor contraste */
+}
